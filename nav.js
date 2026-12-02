@@ -29,3 +29,9 @@
     if (window.innerWidth > 900) closeNav();
   });
 })();
+
+// GA4：追蹤電話連結（href 以 tel: 開頭）點擊
+document.addEventListener("click", function (e) {
+  var link = e.target.closest && e.target.closest('a[href^="tel:"]');
+  if (link && typeof gtag === "function") gtag("event", "click_phone");
+});
